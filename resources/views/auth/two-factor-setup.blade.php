@@ -54,6 +54,12 @@
                             </div>
                         </div>
 
+                        {{-- Form para cancelar (desactivar); separado para no anidar forms --}}
+                        <form id="cancelar-2fa" method="POST" action="{{ url('/user/two-factor-authentication') }}">
+                            @csrf
+                            @method('DELETE')
+                        </form>
+
                         <form method="POST" action="{{ url('/user/confirmed-two-factor-authentication') }}" class="mt-6">
                             @csrf
                             <x-input-label for="code" value="Código de confirmación" />
@@ -63,11 +69,7 @@
                             <x-input-error :messages="$errors->get('code')" class="mt-2" />
                             <div class="mt-4 flex items-center gap-3">
                                 <x-primary-button>Confirmar y activar</x-primary-button>
-                                <form method="POST" action="{{ url('/user/two-factor-authentication') }}">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="text-sm text-gray-500 hover:text-gray-700">Cancelar</button>
-                                </form>
+                                <button type="submit" form="cancelar-2fa" class="text-sm text-gray-500 hover:text-gray-700">Cancelar</button>
                             </div>
                         </form>
 
