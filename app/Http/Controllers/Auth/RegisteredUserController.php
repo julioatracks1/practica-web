@@ -44,8 +44,9 @@ class RegisteredUserController extends Controller
 
         event(new Registered($user));
 
-        Auth::login($user);
-
-        return redirect(route('dashboard', absolute: false));
+        // Opción B: el registro NO pide 2FA ni inicia sesión automáticamente.
+        // El usuario inicia sesión y ahí se le obliga a configurar el 2FA.
+        return redirect(route('login'))
+            ->with('status', 'Cuenta creada. Inicia sesión para configurar tu verificación en dos pasos.');
     }
 }
