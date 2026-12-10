@@ -46,8 +46,8 @@ return [
 
         'mysql' => [
             'driver' => 'mysql',
-            'read' => ['host' => [env('DB_HOST_READ', '10.120.0.7')]],
-            'write' => ['host' => [env('DB_HOST_WRITE', '10.120.0.6')]],
+            'read' => ['host' => [env('DB_HOST_READ', '10.120.0.7')], 'port' => env('DB_PORT_READ', env('DB_PORT', '3306'))],
+            'write' => ['host' => [env('DB_HOST_WRITE', '10.120.0.6')], 'port' => env('DB_PORT_WRITE', env('DB_PORT', '3306'))],
             'sticky' => true,
             'url' => env('DB_URL'),
             'host' => env('DB_HOST', '127.0.0.1'),
